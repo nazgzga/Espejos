@@ -1,0 +1,12 @@
+Copyright (c) 2026 Néstor Zapata — GAZA Laboratorios (GazaLab).
+All rights reserved.
+
+CAPA A (Este repositorio):
+Los reportes de telemetría, trazas JSON y documentación técnica aquí publicados
+se comparten únicamente con fines de verificación pública, auditoría y portafolio.
+
+CAPA B (Motor Espejos Líquidos):
+La arquitectura interna, código fuente, algoritmos de orquestación de memoria
+y binarios del motor se encuentran protegidos bajo Secreto Industrial (Trade Secret).
+No se otorga licencia implícita ni explícita para ingeniería inversa o uso comercial
+sin acuerdo escrito del titular.

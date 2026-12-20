@@ -1,0 +1,50 @@
+{
+  "schema": "gaza-lab-capa-a/v1",
+  "kind": "benchmark",
+  "milestone": "05 — Fase 4: Pipeline de verificación",
+  "device": "vivo Y53s (V2058)",
+  "os": "Android 13 (non-root)",
+  "arch": "aarch64",
+  "model": "30.5B MoE (12.05 GB on UFS 2.1 flash)",
+  "budget_mb": 3200,
+  "init_s": 4.21,
+  "mem_avail_before_mb": 4467.6,
+  "turns": [
+    {
+      "turn": 1,
+      "mode": "COLD",
+      "prompt_tokens": 31,
+      "decode_tokens": 12,
+      "prefill_s": 33.22,
+      "decode_s": 18.76,
+      "ttft_ms": 36318.4,
+      "decode_tok_s": 0.64,
+      "p50_ms": 1520.7,
+      "p95_ms": 1770.1,
+      "cache_hit_pct": 39.1,
+      "pss_mb": 2817.5,
+      "vmhwm_mb": 2819.7,
+      "vmswap_mb": 0.0,
+      "mem_avail_mb": 1760.5,
+      "majflt": 0
+    },
+    {
+      "turn": 2,
+      "mode": "WARM",
+      "prompt_tokens": 31,
+      "decode_tokens": 12,
+      "prefill_s": 28.9,
+      "decode_s": 14.29,
+      "ttft_ms": 30601.2,
+      "decode_tok_s": 0.84,
+      "p50_ms": 1140.8,
+      "p95_ms": 1703.9,
+      "cache_hit_pct": 55.7,
+      "pss_mb": 2832.2,
+      "vmhwm_mb": 2834.5,
+      "vmswap_mb": 0.0,
+      "mem_avail_mb": 1683.6,
+      "majflt": 0
+    }
+  ]
+}

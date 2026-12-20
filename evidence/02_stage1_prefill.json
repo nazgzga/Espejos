@@ -1,0 +1,32 @@
+{
+  "schema": "gaza-lab-capa-a/v1",
+  "kind": "benchmark",
+  "milestone": "02 — Fase 1: Optimización de prefill",
+  "device": "vivo Y53s (V2058)",
+  "os": "Android 13 (non-root)",
+  "arch": "aarch64",
+  "model": "30.5B MoE (12.05 GB on UFS 2.1 flash)",
+  "budget_mb": 3200,
+  "init_s": 3.11,
+  "mem_avail_before_mb": 4635.7,
+  "turns": [
+    {
+      "turn": 1,
+      "mode": "COLD",
+      "prompt_tokens": 106,
+      "decode_tokens": 4,
+      "prefill_s": 112.84,
+      "decode_s": 10.45,
+      "ttft_ms": 116934.8,
+      "decode_tok_s": 0.383,
+      "p50_ms": 2530.9,
+      "p95_ms": 2530.9,
+      "cache_hit_pct": 14.2,
+      "pss_mb": 2862.2,
+      "vmhwm_mb": 2864.9,
+      "vmswap_mb": 0.0,
+      "mem_avail_mb": 1999.4,
+      "majflt": 0
+    }
+  ]
+}
