@@ -1,1 +1,1 @@
-Autoría: Nestor Abimael Zapata Galindo — GAZA_LAB
+Autoría: Nestor Abimael Zapata Galindo (Nazgzga@gmail.com) — GAZA_LAB
