@@ -26,6 +26,13 @@ VIDEO / VISUAL PROOF SLOT (Uncomment and drop your short MP4/GIF clip directly i
 | **Real RAM Footprint (`PSS`)** | `2.76 - 2.82 GB` (configured ceiling: `3,200 MB`) | No LMKD termination; `>1.65 GB` free for Android |
 | **Process Swap / `MajFlt`** | `0.0 MB` / `0` | Controlled user-space reads zero process swap (`VmSwap` / `SwapPss` = `0.0 MB`) |
 
+> **Methodology & Baseline Clarifications (v0.3.1):**
+> - **Apples-to-apples speedups:** Cold-to-cold decode gain is **2.91×** (`0.276 → 0.803 tok/s`); warm-to-warm decode gain is **2.16×** (`0.477` Phase 2 → `1.032 tok/s`); the **3.74×** figure (`1.032` vs. `0.276 tok/s`) compares the warm peak against the unoptimized initial cold baseline.
+> - **Prefill prompt length (`tokens` & `tok/s`):** Live session prefill (`66.25 s` Turn #1) uses a **90-token** prompt, whereas the controlled cold benchmark uses a **31-token** prompt (`79.8 s / 0.39 tok/s` → `22.48 s / 1.38 tok/s`, **3.55×** faster cold-to-cold).
+> - **3-turn live cache hit rate (`HIT%`):** `69.6%` (Turn #1) → `74.2%` (Turn #2) → `62.1%` (Turn #3, topic shift).
+> - **Process swap & single-run disclosure:** Zero-swap figures refer strictly to **process swap** (`VmSwap: 0.0 MB`, `SwapPss: 0.0 MB` from `/proc/<pid>/status` & `smaps_rollup`), independent of system zRAM/extended RAM. Each table row reflects a single sealed individual run.
+
+
 ---
 
 ## 1. Audited Performance Progression (Controlled Benchmark)

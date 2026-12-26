@@ -20,6 +20,12 @@
 | **Huella real de RAM (`PSS`)** | **`2.76 - 2.82 GB`** (techo configurado: `3,200 MB`) | Sin muerte por LMKD; `>1.65 GB` libres para Android |
 | **Swap del proceso / `MajFlt`** | **`0.0 MB`** / **`0`** | Lectura controlada desde espacio de usuario sin swap de proceso (`VmSwap` / `SwapPss` = `0.0 MB`) |
 
+> **Aclaraciones de Metodología y Líneas Base (v0.3.1):**
+> - **Comparación peras con peras:** La ganancia frío-a-frío en decodificación es **2.91×** (`0.276 → 0.803 tok/s`); tibio-a-tibio es **2.16×** (`0.477` Fase 2 → `1.032 tok/s`); el **3.74×** (`1.032` frente a `0.276 tok/s`) compara el pico tibio contra la base fría inicial sin optimizar.
+> - **Longitud de prompt en prefill (`tokens` y `tok/s`):** El prefill de la demo en vivo (`66.25 s` Turno #1) usa un prompt de **90 tokens**, mientras que el benchmark controlado en frío usa **31 tokens** (`79.8 s / 0.39 tok/s` → `22.48 s / 1.38 tok/s`, **3.55×** más rápido frío-a-frío).
+> - **Swap de proceso y corridas individuales:** Los valores en cero corresponden estrictamente a **swap de proceso** (`VmSwap: 0.0 MB`, `SwapPss: 0.0 MB` medidos en `/proc/<pid>/status` y `smaps_rollup`), sin depender de la RAM extendida del sistema. Cada fila corresponde a una corrida individual sellada.
+
+
 ---
 
 ## 1. Evolución Auditada de Rendimiento (Benchmark Controlado)
