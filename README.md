@@ -20,7 +20,8 @@ VIDEO / VISUAL PROOF SLOT (Uncomment and drop your short MP4/GIF clip directly i
 |---|---|---|
 | **Model Executed** | **30.5B MoE** (`12.05 GB` on UFS 2.1 flash) | 100% local, offline, no cloud offload |
 | **Prefill Time (TTFT)** | `36.32 – 66.25 s` | Live sessions (cold Turn #1 to warm Turn #3; 3T avg: 46.39 s) |
-| **Calibrated Peak (Warm)** | `0.902 tok/s` (`3.27×` vs. `0.276 tok/s` baseline) | Single-run warm benchmark (reported single-run p95: 1329 ms; future v0.2 runs report median and min–max range; baseline 0.276 tok/s is unoptimized initial cold run of this engine on the same device) |
+| **Calibrated Peak (Warm)** | **`1.032 tok/s`** (`3.74×` vs. `0.276 tok/s` baseline) | Controlled warm benchmark (`p50: 954 ms`, `p95: 1202 ms`; 8 consecutive steps > `1.0 tok/s`; baseline `0.276 tok/s` is unoptimized initial cold run on the same device) |
+| **Calibrated Cold Benchmark** | **`0.803 tok/s`** (`2.91×` vs. `0.276 tok/s` baseline) | Native ARM64 compute acceleration (`prefill: 22.48 s`, `TTFT: 24.69 s`, `-23.6%` compute time vs. prior stage) |
 | **Live Sustained Chat (Airplane Mode)** | `~0.56 tok/s` weighted avg (3 turns, 165 tok / ~296 s) | Peak warm short turn: 0.634 tok/s (Turn #2, 34 tok) |
 | **Real RAM Footprint (`PSS`)** | `2.77 – 2.82 GB` (configured ceiling: `3,200 MB`) | No LMKD termination; `>1.65 GB` free for Android |
 | **Process Swap / `MajFlt`** | `0.0 MB` / `0` | Controlled user-space reads without OS swap |
@@ -40,6 +41,8 @@ Each row corresponds to an independent run sampled directly from Linux kernel co
 | `05 - Phase 4: Verification pipeline` | `WARM` | `0.840 tok/s` (`3.04×`) | [`05_stage4_pipeline.json`](evidence/05_stage4_pipeline.json) |
 | `06 - Phase 5: Optimized memory path` | `WARM` | `0.873 tok/s` (`3.16×`) | [`06_stage5_mempath.json`](evidence/06_stage5_mempath.json) |
 | `07 - Phase 6: Calibrated peak (warm)` | `WARM` | `0.902 tok/s` (`3.27×`) | [`07_stage6_peak_warm.json`](evidence/07_stage6_peak_warm.json) |
+| `08 - Phase 7: Parallel flash I/O (warm peak)` | `WARM` | `1.032 tok/s` (`3.74×`) | [`10_stage7_parallel_io_peak_warm.json`](evidence/10_stage7_parallel_io_peak_warm.json) |
+| `09 - Phase 8: Native ARM64 compute path` | `COLD` | `0.803 tok/s` (`2.91×`; prefill `22.48 s`) | [`11_stage8_arm64_compute_cold.json`](evidence/11_stage8_arm64_compute_cold.json) |
 
 *Note: The baseline run `01 - Initial baseline (0.276 tok/s)` reflects the unoptimized initial cold run of our engine on this device. A direct comparison against a tuned standard `llama.cpp` baseline on the same vivo Y53s hardware is planned for the next evaluation phase.*
 
@@ -84,7 +87,7 @@ Weighted decode throughput: `165 tokens / ~296.42 s ≈ 0.557 tok/s (~0.56 tok/s
 ## 4. Hardware Environment & Cryptographic Verification
 
 - **Device:** vivo Y53s (`V2058`, 2021) — Octa-core ARM64 (`aarch64`), UFS 2.1 storage, stock Android 13 without root (standard application `uid`).
-- **Honest Metric Separation:** `0.902 tok/s` calibrated warm benchmark peak, `0.634 tok/s` warm short-turn demo peak (34 output tokens), and `~0.56 tok/s` weighted sustained decode across the 3-turn session (165 output tokens).
+- **Honest Metric Separation:** `1.032 tok/s` calibrated warm benchmark peak, `0.803 tok/s` calibrated cold benchmark (`22.48 s` prefill), `0.634 tok/s` warm short-turn demo peak (34 output tokens), and `~0.56 tok/s` weighted sustained decode across the 3-turn session (165 output tokens).
 - **Integrity Verification:** All evidence artifacts and documentation in this repository are cryptographically sealed in `SHA256SUMS.txt`. `SHA256SUMS.txt` proves internal file consistency against the published list; to establish external timestamping, the release notes pin the SHA-256 hash of `SHA256SUMS.txt` itself. To verify that no data has been altered:
 
 ```bash

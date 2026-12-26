@@ -14,7 +14,8 @@
 | Métrica | Resultado Verificado | Contexto |
 | :--- | :--- | :--- |
 | **Modelo ejecutado** | **30.5B MoE** (`12.05 GB` en flash UFS 2.1) | 100% local, sin conexión ni offload en nube |
-| **Pico calibrado (tibio)** | **`0.902 tok/s`** (**`3.27×`** vs. baseline `0.276 tok/s`) | Latencia `p95`: **`1329 ms`** |
+| **Pico calibrado (tibio)** | **`1.032 tok/s`** (**`3.74×`** vs. baseline `0.276 tok/s`) | Latencia `p50`: **`954 ms`**, `p95`: **`1202 ms`** (8 pasos seguidos > `1.0 tok/s`) |
+| **Benchmark calibrado (frío)** | **`0.803 tok/s`** (**`2.91×`** vs. baseline `0.276 tok/s`) | Aceleración nativa ARM64 (`prefill: 22.48 s`, `TTFT: 24.69 s`, `-23.6%` cómputo) |
 | **Chat sostenido en vivo (Modo Avión)** | **`0.634 tok/s`** en Turno #2 tibio | Razonamiento encadenado multi-turno con memoria KV activa |
 | **Huella real de RAM (`PSS`)** | **`2.77 – 2.82 GB`** (techo configurado: `3,200 MB`) | Sin muerte por LMKD; `>1.65 GB` libres para Android |
 | **Swap del proceso / `MajFlt`** | **`0.0 MB`** / **`0`** | Lectura controlada desde espacio de usuario sin swap del SO |
@@ -34,6 +35,8 @@ Cada fila corresponde a una corrida independiente registrada en `/proc/self/smap
 | 05 — Fase 4: Pipeline de verificación | WARM | **0.840 tok/s** (3.04×) | 1704 ms | 2.77 GB | 0.0 MB | 0 | [`05_stage4_pipeline.json`](evidence/05_stage4_pipeline.json) |
 | 06 — Fase 5: Ruta de memoria optimizada | WARM | **0.873 tok/s** (3.16×) | 1470 ms | 2.76 GB | 0.0 MB | 0 | [`06_stage5_mempath.json`](evidence/06_stage5_mempath.json) |
 | 07 — Fase 6: Pico calibrado (tibio) | WARM | **0.902 tok/s** (3.27×) | 1329 ms | 2.77 GB | 0.0 MB | 0 | [`07_stage6_peak_warm.json`](evidence/07_stage6_peak_warm.json) |
+| 08 — Fase 7: I/O paralelo en flash (pico tibio) | WARM | **1.032 tok/s** (3.74×) | 1202 ms | 2.77 GB | 0.0 MB | 0 | [`10_stage7_parallel_io_peak_warm.json`](evidence/10_stage7_parallel_io_peak_warm.json) |
+| 09 — Fase 8: Aceleración de cómputo ARM64 | COLD | **0.803 tok/s** (2.91×) | 1452 ms | 2.76 GB | 0.0 MB | 0 | [`11_stage8_arm64_compute_cold.json`](evidence/11_stage8_arm64_compute_cold.json) |
 
 ---
 

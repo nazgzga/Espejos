@@ -1,0 +1,50 @@
+{
+  "schema": "gaza-lab-capa-a/v1",
+  "kind": "benchmark",
+  "milestone": "08 - Fase 7: I/O paralelo en flash (pico tibio)",
+  "device": "vivo Y53s (V2058)",
+  "os": "Android 13 (non-root)",
+  "arch": "aarch64",
+  "model": "30.5B MoE (12.05 GB on UFS 2.1 flash)",
+  "budget_mb": 3200,
+  "init_s": 3.19,
+  "turns": [
+    {
+      "turn": 1,
+      "mode": "COLD",
+      "prompt_tokens": 31,
+      "decode_tokens": 12,
+      "prefill_s": 31.31,
+      "decode_s": 17.57,
+      "ttft_ms": 33667.0,
+      "decode_tok_s": 0.683,
+      "p50_ms": 1363.0,
+      "p95_ms": 2230.0,
+      "cache_hit_pct": 43.0,
+      "pss_mb": 2810.9,
+      "vmhwm_mb": 2813.1,
+      "vmswap_mb": 0.0,
+      "mem_avail_mb": 2035.1,
+      "majflt": 0
+    },
+    {
+      "turn": 2,
+      "mode": "WARM",
+      "prompt_tokens": 31,
+      "decode_tokens": 12,
+      "prefill_s": 36.26,
+      "decode_s": 11.63,
+      "ttft_ms": 37344.0,
+      "decode_tok_s": 1.032,
+      "p50_ms": 954.0,
+      "p95_ms": 1202.0,
+      "cache_hit_pct": 59.0,
+      "pss_mb": 2834.8,
+      "vmhwm_mb": 2836.9,
+      "vmswap_mb": 0.0,
+      "mem_avail_mb": 2116.1,
+      "majflt": 0
+    }
+  ],
+  "mem_avail_before_mb": 4469.5
+}
